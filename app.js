@@ -5,7 +5,7 @@
    CONFIG / CONSTANTS
 ========================================================= */
 const GRID_SIZE = 10;
-const COLORS = [
+const COLORS = [ 
   {name:'red',    base:'#ff4d5e'},
   {name:'orange', base:'#ff9d2e'},
   {name:'yellow', base:'#ffd23f'},
