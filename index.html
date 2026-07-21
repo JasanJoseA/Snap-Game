@@ -1,74 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Snap! BlockBlast Remix</title>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Snap!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="page-shell">
-    <header class="top-panel">
-      <div class="title-group">
-        <div class="badge">SNAP!</div>
-        <div class="subtitle">Bright block blast puzzle</div>
-      </div>
-      <div class="score-panel">
-        <div class="score-box">
-          <span class="score-label">Score</span>
-          <span id="scoreValue" class="score-value">0</span>
-        </div>
-        <div class="score-box">
-          <span class="score-label">High Score</span>
-          <span id="highScoreValue" class="score-value">0</span>
-        </div>
-        <div class="score-box progress-box">
-          <span class="score-label">Progress</span>
-          <div class="progress-track">
-            <div id="progressFill" class="progress-fill"></div>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <main class="game-stage">
-      <section class="grid-area">
-        <div class="grid-shell" id="gridShell"></div>
-        <div class="grid-glow"></div>
-      </section>
-
-      <aside class="side-panel">
-        <div class="message-card" id="gameMessage">Drag a bright piece onto the board to snap it into place.</div>
-
-        <section class="pieces-panel">
-          <div class="piece-header">
-            <div class="piece-title">Block choices</div>
-            <div class="piece-hint">Drag into the grid</div>
-          </div>
-          <div id="pieceRow" class="piece-row"></div>
-        </section>
-
-        <div class="control-row">
-          <button id="backButton" class="control-button"><span class="icon">⤺</span> Back</button>
-          <button id="resetButton" class="control-button"><span class="icon">🗑️</span> Reset</button>
-        </div>
-      </aside>
-    </main>
-  </div>
-
-  <div id="overlay" class="overlay hidden">
-    <div class="overlay-card">
-      <div class="overlay-title">Game Over</div>
-      <div id="overlayMessage" class="overlay-message">Your final score is shown below.</div>
-      <div class="overlay-stats">
-        <div><strong>Score</strong><span id="overlayScore">0</span></div>
-        <div><strong>Best</strong><span id="overlayHighScore">0</span></div>
-      </div>
-      <button id="playAgainButton" class="overlay-button">Play Again</button>
+<div id="app">
+  <div id="header">
+    <div class="brand-stack">
+      <div class="brand halo" aria-hidden="true"><span>S</span><span>n</span><span>a</span><span>p</span><span>!</span></div>
+      <div class="brand main"><span>S</span><span>n</span><span>a</span><span>p</span><span>!</span></div>
     </div>
-    <div id="confettiContainer" class="confetti-container"></div>
+    <div class="hs-box">
+      <div class="label">Best</div>
+      <div class="value" id="hsValue">0</div>
+    </div>
+    <div class="score-box">
+      <div class="label">Score</div>
+      <div class="value" id="scoreValue">0</div>
+    </div>
   </div>
 
-  <script src="script.js"></script>
+  <div id="board-wrap">
+    <div id="board"></div>
+    <div id="popup-layer"></div>
+    <canvas id="confetti-canvas"></canvas>
+  </div>
+
+  <div id="tray-wrap">
+    <div id="tray"></div>
+  </div>
+
+  <div id="controls">
+    <div class="ctrl-btn" id="btnBack" title="Undo">
+      <svg viewBox="0 0 24 24" fill="white">
+        <path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/>
+      </svg>
+    </div>
+    <div class="ctrl-btn" id="btnReset" title="Reset">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M7 10 H25" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        <path d="M12 10 V7.5 C12 6.7 12.7 6 13.5 6 H18.5 C19.3 6 20 6.7 20 7.5 V10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9.5 10 L10.5 25 C10.6 25.8 11.3 26.5 12.1 26.5 H19.9 C20.7 26.5 21.4 25.8 21.5 25 L22.5 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 14 L14.6 22" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M18 14 L17.4 22" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div id="overlay">
+    <canvas id="confetti-canvas-2" style="position:absolute; inset:0; pointer-events:none; z-index:1;"></canvas>
+    <div class="go-card" style="position:relative; z-index:2;">
+      <div class="go-title">Game Over</div>
+      <div class="go-sub" id="goSub">&nbsp;</div>
+      <div class="go-score" id="goScore">0</div>
+      <div class="go-stats">
+        <div class="go-stat"><div class="n" id="goPieces">0</div><div class="l">Blocks</div></div>
+        <div class="go-stat"><div class="n" id="goLines">0</div><div class="l">Lines</div></div>
+        <div class="go-stat"><div class="n" id="goBest">0</div><div class="l">Best</div></div>
+      </div>
+      <div class="go-btn" id="btnPlayAgain">Play Again</div>
+    </div>
+  </div>
+</div>
+
+<div id="settingsTab" title="Settings">
+  <svg viewBox="0 0 24 24" fill="white">
+    <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.32-.02-.63-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.44.17-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L1.62 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.31-.09.63-.09.94s.02.63.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+  </svg>
+</div>
+<div id="settingsOverlay"></div>
+<div id="settingsPanel">
+  <div class="settings-head">
+    <span>Settings</span>
+    <div id="settingsClose" title="Close">&times;</div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-label">Difficulty</div>
+    <div class="segmented" id="difficultySeg">
+      <button data-val="easy">Easy</button>
+      <button data-val="normal">Normal</button>
+      <button data-val="hard">Hard</button>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-label">Volume</div>
+    <div class="volume-row">
+      <svg viewBox="0 0 24 24" fill="#eaf0ff" width="20" height="20"><path d="M3 10v4h4l5 5V5L7 10H3z"/></svg>
+      <input type="range" id="volumeSlider" min="0" max="100" value="80">
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <div class="settings-label">Stats</div>
+    <div class="stat-row"><span>High Score</span><span id="statHigh">0</span></div>
+    <div class="stat-row"><span>Snaps Made</span><span id="statSnaps">0</span></div>
+    <div class="stat-row"><span>Times Played</span><span id="statPlays">0</span></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
