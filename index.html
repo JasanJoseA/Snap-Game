@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snap! BlockBlast Remix</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-panel">
+      <div class="title-group">
+        <div class="badge">SNAP!</div>
+        <div class="subtitle">Bright block blast puzzle</div>
+      </div>
+      <div class="score-panel">
+        <div class="score-box">
+          <span class="score-label">Score</span>
+          <span id="scoreValue" class="score-value">0</span>
+        </div>
+        <div class="score-box">
+          <span class="score-label">High Score</span>
+          <span id="highScoreValue" class="score-value">0</span>
+        </div>
+        <div class="score-box progress-box">
+          <span class="score-label">Progress</span>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-stage">
+      <section class="grid-area">
+        <div class="grid-shell" id="gridShell"></div>
+        <div class="grid-glow"></div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="message-card" id="gameMessage">Drag a bright piece onto the board to snap it into place.</div>
+
+        <section class="pieces-panel">
+          <div class="piece-header">
+            <div class="piece-title">Block choices</div>
+            <div class="piece-hint">Drag into the grid</div>
+          </div>
+          <div id="pieceRow" class="piece-row"></div>
+        </section>
+
+        <div class="control-row">
+          <button id="backButton" class="control-button"><span class="icon">⤺</span> Back</button>
+          <button id="resetButton" class="control-button"><span class="icon">🗑️</span> Reset</button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="overlay" class="overlay hidden">
+    <div class="overlay-card">
+      <div class="overlay-title">Game Over</div>
+      <div id="overlayMessage" class="overlay-message">Your final score is shown below.</div>
+      <div class="overlay-stats">
+        <div><strong>Score</strong><span id="overlayScore">0</span></div>
+        <div><strong>Best</strong><span id="overlayHighScore">0</span></div>
+      </div>
+      <button id="playAgainButton" class="overlay-button">Play Again</button>
+    </div>
+    <div id="confettiContainer" class="confetti-container"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
